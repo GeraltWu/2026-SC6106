@@ -5,7 +5,15 @@
 
 <body>
     <div class="container">
-        <h4>User Log {{r}}</h4>
+        <h4>User Log</h4>
+        {% if deleted_count is not none %}
+        <p role="status">已删除 {{ deleted_count }} 条日志。</p>
+        {% endif %}
+        {% if r %}
+        <p>{{ r }}</p>
+        {% else %}
+        <p>暂无日志</p>
+        {% endif %}
         <form action="/main" method="post">
             <input type="submit" value="Main">
         </form>

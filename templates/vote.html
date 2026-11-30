@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <title>Vote</title>
+</head>
+<body>
+    <div class="container">
+        <h2>Simple Vote</h2>
+        <p>Sepolia voting</p>
+        <button type="button" id="connect-button">Connect wallet</button>
+        <p id="account">Wallet: not connected</p>
+        <button type="button" id="yes-button" disabled>Vote Yes</button>
+        <button type="button" id="no-button" disabled>Vote No</button>
+        <button type="button" id="results-button">View Results</button>
+        <p id="results">Yes: 0 | No: 0</p>
+        <p id="vote-status" role="status" aria-live="polite"></p>
+        <form action="/main" method="get">
+            <input type="submit" value="Main">
+        </form>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.5.2/dist/web3.min.js"></script>
+    <script src="{{ url_for('static', filename='vote.js') }}"></script>
+</body>
+</html>

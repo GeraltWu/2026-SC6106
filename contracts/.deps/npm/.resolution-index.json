@@ -1,0 +1,10 @@
+{
+  "SimpleVote.sol": {
+    "__sources__": {
+      "SimpleVote.sol": {
+        "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.20;\n\ncontract SimpleVote {\n    uint256 public yesVotes;\n    uint256 public noVotes;\n    mapping(address => bool) public hasVoted;\n\n    event VoteCast(address indexed voter, bool yes);\n\n    function vote(bool yes) external {\n        require(!hasVoted[msg.sender], \"Already voted\");\n        hasVoted[msg.sender] = true;\n\n        if (yes) {\n            yesVotes += 1;\n        } else {\n            noVotes += 1;\n        }\n\n        emit VoteCast(msg.sender, yes);\n    }\n}\n",
+        "file": "SimpleVote.sol"
+      }
+    }
+  }
+}
