@@ -60,30 +60,42 @@
                 }
             ];
 
- const web3 = new Web3(window.ethereum);
-const contract = new web3.eth.Contract(contractABI, contractAddress);
+//const web3 = new Web3(window.ethereum);
+//const contract = new web3.eth.Contract(contractABI, contractAddress);
 
 // Ensure Sepolia network is selected
+
+let web3;
+let contract;
+
 async function connectSepolia() {
+
     if (!window.ethereum) {
-        throw new Error("MetaMask provider not available");
+        throw new Error("Ethereum wallet provider not detected");
     }
+
+    const accounts = await window.ethereum.request({
+        method: "eth_requestAccounts"
+    });
 
     const chainId = await window.ethereum.request({
         method: "eth_chainId"
     });
 
     if (chainId !== "0xaa36a7") {
-        await window.ethereum.request({
-            method: "wallet_switchEthereumChain",
-            params: [{ chainId: "0xaa36a7" }]
-        });
+        throw new Error("Sepolia test network required");
     }
 
-    if (await web3.eth.getChainId() !== 11155111) {
-        throw new Error("Please select Sepolia");
-    }
+    web3 = new Web3(window.ethereum);
+
+    contract = new web3.eth.Contract(
+        contractABI,
+        contractAddress.toLowerCase()
+    );
+
+    return accounts[0];
 }
+
 
 // Store information
 async function storeMoney() {
