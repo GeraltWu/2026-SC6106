@@ -5,7 +5,7 @@ const voteAbi = [
     {"inputs":[{"internalType":"address","name":"","type":"address"}],"name":"hasVoted","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"view","type":"function"}
 ];
 
-const contractAddress = "0x3530223B8016B22Dec7F41cc9Ec8676b08cCDfee";
+const contractAddress = "0x7d66BD53eaDc5634cf8809E12aA2026f51c38e61";
 const status = document.getElementById("vote-status");
 const yesButton = document.getElementById("yes-button");
 const noButton = document.getElementById("no-button");
